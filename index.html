@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. Erick Andrade — Odontologia Premium em São Paulo</title>
+  <meta name="description" content="Dr. Erick Andrade, dentista em São Paulo/SP — Sé. Clareamento, implantes, ortodontia e estética dental. Agende sua consulta pelo WhatsApp." />
+  <meta property="og:title" content="Dr. Erick Andrade — Odontologia em São Paulo" />
+  <meta property="og:description" content="Atendimento jurídico humanizado, 24 horas, nas áreas de direito criminal, família e consumidor. São Paulo, SP." />
+  <meta property="og:type" content="website" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LegalService",
+    "name": "Dr. Erick Andrade Odontologia",
+    "description": "Dr. Erick Andrade, dentista em São Paulo/SP — Sé. Clareamento, implantes, ortodontia e estética dental. Agende sua consulta pelo WhatsApp.",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "R. Tabatinguera, 140 — Conj. 502 — Sé",
+      "addressLocality": "São Paulo",
+      "addressRegion": "SP",
+      "postalCode": "01020-901",
+      "addressCountry": "BR"
+    },
+    "telephone": "+5511992515610",
+    "openingHours": "Mo,Tu,We,Th,Fr 08:00-18:00,Sa 08:00-13:00",
+    "url": "",
+    "areaServed": "São Paulo, SP"
+  }
+  </script>
+
+  <style>
+    :root {
+      --color-primary:       #1A1A2E;
+      --color-primary-hover: #121220;
+      --color-bg:            #FAF8F4;
+      --color-bg-alt:        #F0EDE7;
+      --color-text:          #1A1A1A;
+      --color-text-muted:    #7A726A;
+      --color-accent:        #C9A84C;
+      --color-accent-hover:  #B5923A;
+      --color-bg-tint:       #F5F2EE;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* ── FADE-IN ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── HEADER ── */
+    #header {
+      background: var(--color-primary);
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(201,160,122,0.15);
+    }
+
+    /* ── NAV LINKS ── */
+    .nav-link {
+      color: rgba(245,240,232,0.75);
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-link:hover { color: var(--color-accent); }
+
+    /* ── BOTÕES ── */
+    .btn-primary {
+      background: var(--color-accent);
+      color: var(--color-primary);
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      padding: 11px 24px;
+      border-radius: 6px;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn-primary:hover {
+      background: var(--color-accent-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(201,160,122,0.3);
+    }
+    .btn-ghost {
+      color: var(--color-bg);
+      border: 1px solid rgba(245,240,232,0.35);
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: 14px;
+      padding: 11px 24px;
+      border-radius: 6px;
+      transition: border-color 0.2s, color 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+    .btn-ghost:hover {
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+    }
+
+    /* ── HERO ── */
+    #hero {
+      background-color: var(--color-primary);
+      min-height: 100vh;
+      position: relative;
+      overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 80px,
+          rgba(201,160,122,0.035) 80px,
+          rgba(201,160,122,0.035) 81px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          transparent,
+          transparent 80px,
+          rgba(201,160,122,0.035) 80px,
+          rgba(201,160,122,0.035) 81px
+        );
+      pointer-events: none;
+    }
+    .hero-line {
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 1px;
+      background: rgba(201,160,122,0.12);
+    }
+
+    /* ── SECTION ── */
+    .section-overline {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    /* ── CARDS ── */
+    .service-card {
+      background: #fff;
+      border: 1px solid rgba(13,51,73,0.09);
+      border-radius: 12px;
+      padding: 28px;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    .service-card:hover {
+      border-color: var(--color-accent);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(13,51,73,0.08);
+    }
+
+    /* ── ACCORDION ── */
+    details summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 20px 0;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 15px;
+      color: var(--color-text);
+      border-bottom: 1px solid rgba(13,51,73,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+    }
+    details summary::-webkit-details-marker { display: none; }
+    details summary::after {
+      content: '+';
+      font-size: 20px;
+      color: var(--color-accent);
+      font-weight: 300;
+      transition: transform 0.2s;
+      flex-shrink: 0;
+    }
+    details[open] summary::after { transform: rotate(45deg); }
+    details[open] summary { color: var(--color-primary); }
+    details .answer {
+      padding: 16px 0 20px;
+      color: var(--color-text-muted);
+      font-size: 15px;
+      line-height: 1.7;
+      border-bottom: 1px solid rgba(13,51,73,0.07);
+    }
+
+    /* ── SELOS ── */
+    .selo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--color-text-muted);
+    }
+    .selo-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--color-bg-tint);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--color-accent);
+      font-size: 16px;
+    }
+
+    /* ── PLACEHOLDER IMG ── */
+    .img-placeholder {
+      background: var(--color-bg-alt);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 32px;
+      color: var(--color-text-muted);
+      font-size: 13px;
+      line-height: 1.5;
+      gap: 8px;
+    }
+    .img-placeholder svg {
+      opacity: 0.35;
+    }
+
+    /* ── AVALIAÇÕES ── */
+    .review-card {
+      background: rgba(245,240,232,0.07);
+      border: 1px solid rgba(201,160,122,0.2);
+      border-radius: 10px;
+      padding: 24px;
+    }
+
+    /* ── FOOTER ── */
+    #footer {
+      background: var(--color-primary);
+      color: rgba(245,240,232,0.7);
+    }
+
+    /* ── MOBILE MENU ── */
+    #mobile-menu {
+      display: none;
+      background: var(--color-primary);
+      border-top: 1px solid rgba(201,160,122,0.15);
+    }
+    #mobile-menu.open { display: block; }
+
+    /* ── WHATSAPP FLOAT ── */
+    .wa-float {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 200;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #25D366;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.45);
+      transition: transform 0.2s, box-shadow 0.2s;
+      text-decoration: none;
+    }
+    .wa-float:hover {
+      transform: scale(1.08);
+      box-shadow: 0 6px 28px rgba(37,211,102,0.5);
+    }
+
+    @media (max-width: 767px) {
+      .nav-desktop { display: none !important; }
+    }
+    @media (min-width: 768px) {
+      #hamburger { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════ HEADER ═══════════ -->
+<header id="header">
+  <div style="max-width:1152px;margin:0 auto;padding:0 24px;height:68px;display:flex;align-items:center;justify-content:space-between;">
+    <a href="#hero" style="text-decoration:none;display:flex;flex-direction:column;line-height:1.1;">
+      <span style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:500;color:var(--color-bg);letter-spacing:0.04em;">Dr. Erick Andrade</span>
+      <span style="font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-accent);font-family:'Inter',sans-serif;">Odontologia & Alta Estética</span>
+    </a>
+
+    <nav class="nav-desktop" style="display:flex;align-items:center;gap:32px;" aria-label="Navegação principal">
+      <a href="#servicos" class="nav-link">Serviços</a>
+      <a href="#sobre" class="nav-link">Sobre</a>
+      <a href="#faq" class="nav-link">FAQ</a>
+      <a href="#contato" class="nav-link">Contato</a>
+      <a href="https://wa.me/5511992515610?text=Ol%C3%A1%2C+vim+pelo+site+e+gostaria+de+falar+com+a+Dra.+Bruna." class="btn-primary" aria-label="Falar no WhatsApp com a Dra. Bruna">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Falar no WhatsApp
+      </a>
+    </nav>
+
+    <button id="hamburger" aria-label="Abrir menu" style="background:none;border:none;cursor:pointer;padding:8px;display:flex;flex-direction:column;gap:5px;" onclick="document.getElementById('mobile-menu').classList.toggle('open')">
+      <span style="width:22px;height:2px;background:var(--color-bg);border-radius:2px;display:block;"></span>
+      <span style="width:22px;height:2px;background:var(--color-bg);border-radius:2px;display:block;"></span>
+      <span style="width:16px;height:2px;background:var(--color-accent);border-radius:2px;display:block;"></span>
+    </button>
+  </div>
+
+  <div id="mobile-menu" role="navigation" aria-label="Menu mobile">
+    <div style="padding:16px 24px;display:flex;flex-direction:column;gap:4px;">
+      <a href="#servicos" class="nav-link" style="padding:12px 0;border-bottom:1px solid rgba(201,160,122,0.1);" onclick="document.getElementById('mobile-menu').classList.remove('open')">Serviços</a>
+      <a href="#sobre" class="nav-link" style="padding:12px 0;border-bottom:1px solid rgba(201,160,122,0.1);" onclick="document.getElementById('mobile-menu').classList.remove('open')">Sobre</a>
+      <a href="#faq" class="nav-link" style="padding:12px 0;border-bottom:1px solid rgba(201,160,122,0.1);" onclick="document.getElementById('mobile-menu').classList.remove('open')">FAQ</a>
+      <a href="#contato" class="nav-link" style="padding:12px 0;" onclick="document.getElementById('mobile-menu').classList.remove('open')">Contato</a>
+      <a href="https://wa.me/5511992515610?text=Ol%C3%A1%2C+vim+pelo+site+e+gostaria+de+falar+com+a+Dra.+Bruna." class="btn-primary" style="margin-top:16px;justify-content:center;" onclick="document.getElementById('mobile-menu').classList.remove('open')">
+        Falar no WhatsApp
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section id="hero" style="padding-top:68px;">
+  <div class="hero-line" style="left:10%;"></div>
+  <div class="hero-line" style="right:10%;"></div>
+
+  <div style="max-width:1152px;margin:0 auto;padding:80px 24px 0;min-height:calc(100vh - 68px);display:flex;align-items:center;">
+    <div style="display:grid;grid-template-columns:1fr;gap:48px;width:100%;" class="hero-grid">
+
+      <div style="max-width:640px;" class="fade-in">
+        <span class="section-overline" style="margin-bottom:20px;">CRO/SP 131.232 · São Paulo, SP</span>
+        <h1 style="font-size:clamp(42px,6vw,72px);line-height:1.08;color:var(--color-bg);margin:0 0 24px;font-weight:500;">
+          Odontologia que transforma.<em style="color:var(--color-accent);font-style:italic;"> Resultado que permanece.</em>
+        </h1>
+        <p style="font-size:17px;line-height:1.7;color:rgba(245,240,232,0.72);margin:0 0 40px;font-family:'DM Sans',sans-serif;max-width:500px;">
+          Clareamento, implantes, ortodontia e estética dental — com cuidado, tecnologia e um atendimento que faz você querer voltar.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;">
+          <a href="https://wa.me/5511992515610?text=Ol%C3%A1%2C+preciso+de+orienta%C3%A7%C3%A3o+jur%C3%ADdica.+Pode+me+ajudar%3F" class="btn-primary" style="font-size:15px;padding:14px 28px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            Consultar agora — é gratuito
+          </a>
+          <a href="#servicos" class="btn-ghost">
+            Ver áreas de atuação
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>
+          </a>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:28px;margin-top:56px;padding-top:32px;border-top:1px solid rgba(201,160,122,0.18);">
+          <div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:32px;color:var(--color-accent);font-weight:500;line-height:1;">5,0</div>
+            <div style="font-size:12px;color:rgba(245,240,232,0.55);margin-top:4px;">Google Reviews</div>
+          </div>
+          <div style="width:1px;background:rgba(201,160,122,0.18);"></div>
+          <div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:32px;color:var(--color-accent);font-weight:500;line-height:1;">São Paulo</div>
+            <div style="font-size:12px;color:rgba(245,240,232,0.55);margin-top:4px;">Centro — Sé</div>
+          </div>
+          <div style="width:1px;background:rgba(201,160,122,0.18);"></div>
+          <div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:32px;color:var(--color-accent);font-weight:500;line-height:1;">Hoje</div>
+            <div style="font-size:12px;color:rgba(245,240,232,0.55);margin-top:4px;">tem horário disponível</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Avaliações reais do Google embaixo do hero -->
+  <div style="max-width:1152px;margin:0 auto;padding:0 24px 80px;margin-top:48px;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;" class="fade-in">
+      <div class="review-card">
+        <div style="display:flex;gap:4px;margin-bottom:12px;" aria-label="5 estrelas">★★★★★</div>
+        <p style="font-size:14px;color:rgba(245,240,232,0.78);line-height:1.6;margin:0 0 12px;font-style:italic;">"Melhor dentista que já fui. Consultório impecável, atendimento humano e resultado incrível no clareamento."</p>
+        <span style="font-size:12px;color:var(--color-accent);">— Cliente Google</span>
+      </div>
+      <div class="review-card">
+        <div style="display:flex;gap:4px;margin-bottom:12px;" aria-label="5 estrelas">★★★★★</div>
+        <p style="font-size:14px;color:rgba(245,240,232,0.78);line-height:1.6;margin:0 0 12px;font-style:italic;">"Dr. Erick é cuidadoso, explica tudo e não deixa a gente com dúvida. Me senti segura do início ao fim."</p>
+        <span style="font-size:12px;color:var(--color-accent);">— Cliente Google</span>
+      </div>
+      <div class="review-card">
+        <div style="display:flex;gap:4px;margin-bottom:12px;" aria-label="5 estrelas">★★★★★</div>
+        <p style="font-size:14px;color:rgba(245,240,232,0.78);line-height:1.6;margin:0 0 12px;font-style:italic;">"Fiz meu implante aqui e não tenho nada a reclamar. Procedimento tranquilo, recuperação ótima."</p>
+        <span style="font-size:12px;color:var(--color-accent);">— Cliente Google</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ SERVIÇOS ═══════════ -->
+<section id="servicos" style="padding:100px 0;background:var(--color-bg);">
+  <div style="max-width:1152px;margin:0 auto;padding:0 24px;">
+    <div style="max-width:560px;margin:0 auto 60px;text-align:center;" class="fade-in">
+      <span class="section-overline">Áreas de atuação</span>
+      <h2 style="font-size:clamp(32px,4vw,48px);line-height:1.15;color:var(--color-primary);margin:0;font-weight:500;">Cuide do seu sorriso com quem entende</h2>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;">
+
+      <div class="service-card fade-in">
+        <div style="margin-bottom:16px;"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--color-accent)"><path d="M18 5C13.5 5 10 9 10 13.5c0 3 1.5 5.5 3 7 1 1 1.8 3 2 5.5h6c.2-2.5 1-4.5 2-5.5 1.5-1.5 3-4 3-7C26 9 22.5 5 18 5z"/><path d="M14 26v2.5a4 4 0 008 0V26"/><line x1="18" y1="5" x2="18" y2="9"/><line x1="12" y1="7.5" x2="14" y2="10"/><line x1="24" y1="7.5" x2="22" y2="10"/></svg></div>
+        <h3 style="font-size:20px;color:var(--color-primary);margin:0 0 10px;font-weight:600;">Clareamento Dental</h3>
+        <p style="font-size:14px;color:var(--color-text-muted);line-height:1.65;margin:0 0 20px;">Clareamento a laser e com moldeira personalizada. Resultado em até uma sessão — dentes mais brancos, sorriso mais confiante.</p>
+        <a href="https://wa.me/5511992515610?text=Ol%C3%A1%2C+tenho+interesse+em+clareamento+dental." style="font-size:13px;color:var(--color-accent);text-decoration:none;font-weight:500;letter-spacing:0.04em;">Quero clarear →</a>
+      </div>
+
+      <div class="service-card fade-in">
+        <div style="margin-bottom:16px;"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--color-accent)"><rect x="14.5" y="4" width="7" height="14" rx="3.5"/><path d="M11 32v-6.5a7 7 0 0114 0V32"/><line x1="11" y1="25.5" x2="25" y2="25.5"/><line x1="15" y1="32" x2="15" y2="25.5"/><line x1="21" y1="32" x2="21" y2="25.5"/><circle cx="18" cy="11" r="1.8" fill="currentColor"/></svg></div>
+        <h3 style="font-size:20px;color:var(--color-primary);margin:0 0 10px;font-weight:600;">Implante Dentário</h3>
+        <p style="font-size:14px;color:var(--color-text-muted);line-height:1.65;margin:0 0 20px;">Reposição de dentes com implantes de titânio de alta durabilidade. Estética natural, função completa e resultado definitivo.</p>
+        <a href="https://wa.me/5511992515610?text=Ol%C3%A1%2C+quero+saber+sobre+implantes+dent%C3%A1rios." style="font-size:13px;color:var(--color-accent);text-decoration:none;font-weight:500;letter-spacing:0.04em;">Saber mais →</a>
+      </div>
+
+      <div class="service-card fade-in">
+        <div style="margin-bottom:16px;"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--color-accent)"><rect x="7" y="9.5" width="22" height="17" rx="2.5"/><line x1="7" y1="17" x2="29" y2="17"/><line x1="13" y1="5.5" x2="13" y2="11.5"/><line x1="18" y1="5.5" x2="18" y2="11.5"/><line x1="23" y1="5.5" x2="23" y2="11.5"/><line x1="13" y1="26.5" x2="13" y2="32"/><line x1="18" y1="26.5" x2="18" y2="32"/><line x1="23" y1="26.5" x2="23" y2="32"/></svg></div>
+        <h3 style="font-size:20px;color:var(--color-primary);margin:0 0 10px;font-weight:600;">Ortodontia</h3>
+        <p style="font-size:14px;color:var(--color-text-muted);line-height:1.65;margin:0 0 20px;">Aparelho fixo, removível e alinhadores invisíveis. Alinhamento progressivo com acompanhamento próximo em cada etapa.</p>
+        <a href="https://wa.me/5511992515610?text=Ol%C3%A1%2C+quero+informa%C3%A7%C3%B5es+sobre+ortodontia." style="font-size:13px;color:var(--color-accent);text-decoration:none;font-weight:500;letter-spacing:0.04em;">Quero alinhar →</a>
+      </div>
+
+      <!-- INFERIDO: revisar com cliente -->
+      <div class="service-card fade-in">
+        <div style="margin-bottom:16px;"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--color-accent)"><path d="M9 7.5l3.5 21L18 17l5.5 11.5L27 7.5"/><line x1="7" y1="7.5" x2="29" y2="7.5"/><circle cx="18" cy="17" r="1.8" fill="currentColor"/></svg></div>
+        <h3 style="font-size:20px;color:var(--color-primary);margin:0 0 10px;font-weight:600;">Facetas e Lentes de Contato</h3>
+        <p style="font-size:14px;color:var(--color-text-muted);line-height:1.65;margin:0 0 20px;">Porcelana ultrafina que transforma cor, forma e tamanho dos dentes. O tratamento mais procurado em estética dental — e com razão.</p>
+        <a href="https://wa.me/5511992515610?text=Ol%C3%A1%2C+quero+saber+sobre+facetas+e+lentes+de+contato+dental." style="font-size:13px;color:var(--color-accent);text-decoration:none;font-weight:500;letter-spacing:0.04em;">Ver resultado →</a>
+      </div>
+
+      <!-- INFERIDO: revisar com cliente -->
+      <div class="service-card fade-in">
+        <div style="margin-bottom:16px;"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--color-accent)"><circle cx="18" cy="14" r="8.5"/><path d="M14.5 14a3.5 3.5 0 117 0"/><line x1="18" y1="22.5" x2="18" y2="29"/><line x1="14" y1="29" x2="22" y2="29"/><line x1="14.5" y1="26" x2="21.5" y2="26"/></svg></div>
+        <h3 style="font-size:20px;color:var(--color-primary);margin:0 0 10px;font-weight:600;">Tratamento de Canal</h3>
+        <p style="font-size:14px;color:var(--color-text-muted);line-height:1.65;margin:0 0 20px;">Procedimento sem dor com anestesia eficiente e instrumentação moderna. Salva o dente, elimina a dor e preserva o seu sorriso.</p>
+        <a href="https://wa.me/5511992515610?text=Ol%C3%A1%2C+preciso+de+tratamento+de+canal." style="font-size:13px;color:var(--color-accent);text-decoration:none;font-weight:500;letter-spacing:0.04em;">Ver resultado →</a>
+      </div>
+
+      <!-- INFERIDO: revisar com cliente -->
+      <div class="service-card fade-in">
+        <div style="margin-bottom:16px;"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--color-accent)"><path d="M11 10h14l-2.2 17a2 2 0 01-2 1.8h-5.6A2 2 0 0113.2 27L11 10z"/><line x1="8" y1="10" x2="28" y2="10"/><path d="M15 10V7.5a3 3 0 016 0V10"/><line x1="15" y1="16" x2="15" y2="22"/><line x1="18" y1="16" x2="18" y2="22"/><line x1="21" y1="16" x2="21" y2="22"/></svg></div>
+        <h3 style="font-size:20px;color:var(--color-primary);margin:0 0 10px;font-weight:600;">Limpeza e Manutenção</h3>
+        <p style="font-size:14px;color:var(--color-text-muted);line-height:1.65;margin:0 0 20px;">Profilaxia, aplicação de flúor e orientação de higiene bucal. A base de um sorriso saudável ao longo de toda a vida.</p>
+        <a href="https://wa.me/5511992515610?text=Ol%C3%A1%2C+quero+agendar+uma+limpeza+e+consulta+de+rotina." style="font-size:13px;color:var(--color-accent);text-decoration:none;font-weight:500;letter-spacing:0.04em;">Agendar avaliação →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ SOBRE ═══════════ -->
+<section id="sobre" style="padding:100px 0;background:var(--color-bg-alt);">
+  <div style="max-width:1152px;margin:0 auto;padding:0 24px;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;" class="sobre-grid">
+
+      <div class="fade-in">
+        <span class="section-overline">Quem está ao seu lado</span>
+        <h2 style="font-size:clamp(28px,3.5vw,44px);line-height:1.15;color:var(--color-primary);margin:0 0 24px;font-weight:500;">Por que pacientes continuam voltando para o Dr. Erick Andrade</h2>
+        <p style="font-size:15px;line-height:1.8;color:var(--color-text-muted);margin:0 0 18px;">
+          O Dr. Erick Andrade acredita que odontologia de qualidade começa na escuta. Antes de qualquer procedimento, entende o histórico, os objetivos e as inseguranças de cada paciente — porque sorriso bom é o que faz sentido para quem está na cadeira.
+        </p>
+        <p style="font-size:15px;line-height:1.8;color:var(--color-text-muted);margin:0 0 18px;">
+          Com formação sólida e atualização constante em estética dental e implantodontia, combina técnica com um atendimento que transforma a experiência odontológica: sem pressa, sem surpresas e com resultado que fala por si.
+        </p>
+        <p style="font-size:15px;line-height:1.8;color:var(--color-text-muted);margin:0 0 36px;">
+          Consultório no centro de São Paulo — Sé, fácil acesso pelo metrô. Agende pelo WhatsApp e já saia com sua consulta confirmada.
+        </p>
+
+        <div style="display:flex;flex-direction:column;gap:18px;">
+          <div class="selo">
+            <div class="selo-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--color-accent)"><path d="M12.5 3.5L6 10.5l-3.5-3.5"/></svg></div>
+            <span>Atendimento acolhedor e sem pressa</span>
+          </div>
+          <div class="selo">
+            <div class="selo-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--color-accent)"><path d="M12.5 3.5L6 10.5l-3.5-3.5"/></svg></div>
+            <span>CRO/SP 131.232 — profissional regularizado</span>
+          </div>
+          <div class="selo">
+            <div class="selo-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--color-accent)"><path d="M12.5 3.5L6 10.5l-3.5-3.5"/></svg></div>
+            <span>Equipamentos modernos e protocolos atualizados</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="fade-in">
+        <div class="img-placeholder" style="height:420px;" role="img" aria-label="Dr. Erick Andrade — Dentista em São Paulo">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <strong style="color:var(--color-text);font-size:14px;">[IMAGEM: foto profissional do Dr. Erick Andrade no consultório]</strong>
+          <span>Foto de perfil ou foto no escritório — substituir antes de publicar</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FAQ ═══════════ -->
+<section id="faq" style="padding:100px 0;background:var(--color-bg);">
+  <div style="max-width:720px;margin:0 auto;padding:0 24px;">
+    <div style="text-align:center;margin-bottom:56px;" class="fade-in">
+      <span class="section-overline">Dúvidas frequentes</span>
+      <h2 style="font-size:clamp(28px,3.5vw,44px);line-height:1.15;color:var(--color-primary);margin:0;font-weight:500;">O que todo cliente pergunta antes de contratar</h2>
+    </div>
+
+    <div class="fade-in">
+
+      <details>
+        <summary>A primeira consulta tem algum custo?</summary>
+        <div class="answer">Sim, a consulta de avaliação tem um valor acessível informado no agendamento. Nela, o Dr. Erick examina, escuta seus objetivos e apresenta o plano de tratamento completo — sem pressão.</div>
+      </details>
+
+      <details>
+        <summary>O clareamento dental danifica o esmalte?</summary>
+        <div class="answer">Quando feito com supervisão profissional, não. O protocolo inclui avaliação prévia do esmalte e géis com concentração adequada para cada paciente, minimizando sensibilidade.</div>
+      </details>
+
+      <details>
+        <summary>Qual a diferença entre facetas e lentes de contato dental?</summary>
+        <div class="answer">As lentes de contato são facetas ainda mais finas, com desgaste mínimo ou zero do dente natural. São indicadas para quem busca estética com máxima preservação da estrutura original.</div>
+      </details>
+
+      <details>
+        <summary>Implante dentário dói?</summary>
+        <div class="answer">O procedimento é feito sob anestesia local eficiente — a maioria dos pacientes relata muito menos desconforto do que esperava. O pós-operatório é tranquilo com os cuidados corretos.</div>
+      </details>
+
+      <details>
+        <summary>Vocês atendem convênio?</summary>
+        <div class="answer">Atendemos pelos principais planos: Amil, SulAmérica, Porto Seguro e Bradesco Saúde. Para outros convênios, confirme pelo WhatsApp antes de agendar. Também atendemos particular com condições facilitadas.</div>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CONTATO ═══════════ -->
+<section id="contato" style="padding:100px 0;background:var(--color-primary);position:relative;overflow:hidden;">
+  <div style="position:absolute;inset:0;opacity:0.04;background-image:repeating-linear-gradient(45deg,var(--color-accent) 0,var(--color-accent) 1px,transparent 0,transparent 50%);background-size:20px 20px;"></div>
+
+  <div style="max-width:1152px;margin:0 auto;padding:0 24px;position:relative;">
+
+    <div style="text-align:center;margin-bottom:56px;" class="fade-in">
+      <span class="section-overline" style="color:var(--color-accent);">Fale agora</span>
+      <h2 style="font-size:clamp(32px,4.5vw,56px);line-height:1.1;color:var(--color-bg);margin:0 0 20px;font-weight:500;">Seu sorriso merece <em style="color:var(--color-accent);">atenção hoje.</em></h2>
+      <p style="font-size:16px;color:rgba(245,240,232,0.65);max-width:480px;margin:0 auto 36px;line-height:1.7;">Agendamento rápido pelo WhatsApp. Sem formulário, sem fila de espera.</p>
+      <a href="https://wa.me/5511992515610?text=Ol%C3%A1%2C+vamos+conversar%3F+Tenho+uma+situa%C3%A7%C3%A3o+jur%C3%ADdica+para+resolver." class="btn-primary" style="font-size:16px;padding:16px 36px;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        (27) 99643-6243 — Falar agora
+      </a>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:32px;padding-top:48px;border-top:1px solid rgba(201,160,122,0.18);" class="fade-in">
+
+      <div>
+        <div style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-accent);margin-bottom:10px;font-family:'DM Sans',sans-serif;">Endereço</div>
+        <p style="font-size:14px;color:rgba(245,240,232,0.7);line-height:1.7;margin:0;">R. Tabatinguera, 140 — Conj. 502 — Sé<br>São Paulo, SP — CEP 01020-901</p>
+      </div>
+
+      <div>
+        <div style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-accent);margin-bottom:10px;font-family:'DM Sans',sans-serif;">Atendimento</div>
+        <p style="font-size:14px;color:rgba(245,240,232,0.7);line-height:1.7;margin:0;">Segunda a Sexta, 8h às 18h<br>Sábados, 8h às 13h</p>
+      </div>
+
+      <div>
+        <div style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-accent);margin-bottom:10px;font-family:'DM Sans',sans-serif;">Contato direto</div>
+        <p style="font-size:14px;color:rgba(245,240,232,0.7);line-height:1.7;margin:0;">
+          <a href="https://wa.me/5511992515610" style="color:rgba(245,240,232,0.7);text-decoration:none;">(11) 99251-5610</a><br>
+          WhatsApp · Ligação<br>
+          CRO/SP 131.232
+        </p>
+      </div>
+
+      <div>
+        <div style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-accent);margin-bottom:10px;font-family:'DM Sans',sans-serif;">Localização</div>
+        <div style="background:rgba(245,240,232,0.07);border:1px solid rgba(201,160,122,0.2);border-radius:8px;height:96px;display:flex;align-items:center;justify-content:center;font-size:12px;color:rgba(245,240,232,0.45);">
+          [MAPA: incorporar iframe Google Maps<br>R. Tabatinguera, 140 — Conj. 502 — Sé, São Paulo]
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer id="footer">
+  <div style="max-width:1152px;margin:0 auto;padding:56px 24px 0;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:48px;padding-bottom:48px;border-bottom:1px solid rgba(201,160,122,0.12);">
+
+      <div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--color-bg);margin-bottom:6px;font-weight:500;">Dr. Erick Andrade</div>
+        <div style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-accent);margin-bottom:16px;">Odontologia & Alta Estética</div>
+        <p style="font-size:13px;color:rgba(245,240,232,0.5);line-height:1.7;margin:0;">Porque um sorriso bem cuidado diz muito sobre quem você é.</p>
+      </div>
+
+      <div>
+        <div style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-accent);margin-bottom:16px;">Áreas de atuação</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <a href="#servicos" style="font-size:13px;color:rgba(245,240,232,0.55);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='var(--color-accent)'" onmouseout="this.style.color='rgba(245,240,232,0.55)'">{{{var}}}</a>
+          <a href="#servicos" style="font-size:13px;color:rgba(245,240,232,0.55);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='var(--color-accent)'" onmouseout="this.style.color='rgba(245,240,232,0.55)'">{{{var}}}</a>
+          <a href="#servicos" style="font-size:13px;color:rgba(245,240,232,0.55);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='var(--color-accent)'" onmouseout="this.style.color='rgba(245,240,232,0.55)'">{{{var}}}</a>
+          <a href="#servicos" style="font-size:13px;color:rgba(245,240,232,0.55);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='var(--color-accent)'" onmouseout="this.style.color='rgba(245,240,232,0.55)'">{{{var}}}</a>
+          <a href="#servicos" style="font-size:13px;color:rgba(245,240,232,0.55);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='var(--color-accent)'" onmouseout="this.style.color='rgba(245,240,232,0.55)'">{{{var}}}</a>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-accent);margin-bottom:16px;">Contato</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <span style="font-size:13px;color:rgba(245,240,232,0.55);">(11) 99251-5610</span>
+          <span style="font-size:13px;color:rgba(245,240,232,0.55);">São Paulo, SP</span>
+          <span style="font-size:13px;color:rgba(245,240,232,0.55);">CRO/SP 131.232</span>
+          <span style="font-size:13px;color:rgba(245,240,232,0.55);">Seg–Sex 8h–18h · Sáb 8h–13h</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:24px 0;gap:16px;">
+      <span style="font-size:12px;color:rgba(245,240,232,0.35);">© <span id="year"></span> Dr. Erick Andrade Odontologia. Todos os direitos reservados.</span>
+      <span style="font-size:12px;color:rgba(245,240,232,0.25);">Site desenvolvido com cuidado · São Paulo, SP</span>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp flutuante -->
+<a href="https://wa.me/5511992515610?text=Ol%C3%A1%2C+vim+pelo+site+da+Dra.+Bruna.+Pode+me+ajudar%3F" class="wa-float" aria-label="Falar no WhatsApp com Dr. Erick Andrade">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  const sobreGrid = document.querySelector('.sobre-grid');
+  const heroGrid = document.querySelector('.hero-grid');
+  function setGridCols() {
+    if (window.innerWidth < 768) {
+      if (sobreGrid) sobreGrid.style.gridTemplateColumns = '1fr';
+      if (heroGrid) heroGrid.style.gridTemplateColumns = '1fr';
+    } else {
+      if (sobreGrid) sobreGrid.style.gridTemplateColumns = '1fr 1fr';
+    }
+  }
+  setGridCols();
+  window.addEventListener('resize', setGridCols);
+</script>
+
+</body>
+</html>
